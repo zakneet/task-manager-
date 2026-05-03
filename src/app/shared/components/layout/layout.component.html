@@ -1,0 +1,34 @@
+<header class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <h1>
+        <a href="/" class="logo">
+          ✓ Task Manager
+        </a>
+      </h1>
+    </div>
+
+    <nav class="nav-menu" [ngClass]="{ active: isMenuOpen }">
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()">
+        Dashboard
+      </a>
+      <a routerLink="/tasks" routerLinkActive="active" (click)="closeMenu()">
+        My Tasks
+      </a>
+    </nav>
+
+    <button class="hamburger" (click)="toggleMenu()" [ngClass]="{ active: isMenuOpen }">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 Task Manager. Built with Angular 21. 🚀</p>
+</footer>

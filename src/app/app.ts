@@ -1,12 +1,2 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
-})
-export class App {
-  protected readonly title = signal('task-manager');
-}
+// This file is not used. See app.component.ts for the main app component.
+// The application uses an NgModule-based architecture defined in app.module.ts

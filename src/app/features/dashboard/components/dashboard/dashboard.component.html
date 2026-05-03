@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Welcome to Task Manager 🚀</h1>
+    <p>Your personal productivity hub</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <h3>Total Tasks</h3>
+      <p class="stat-number">{{ totalCount }}</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <h3>Completed</h3>
+      <p class="stat-number">{{ completedCount }}</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <h3>High Priority</h3>
+      <p class="stat-number">{{ highPriorityCount }}</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <h3>Progress</h3>
+      <p class="stat-number">{{ getProgressPercentage() }}%</p>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <h2>Overall Progress</h2>
+    <div class="progress-bar-container">
+      <div class="progress-bar" [style.width.%]="getProgressPercentage()"></div>
+    </div>
+    <p class="progress-text">
+      {{ completedCount }} of {{ totalCount }} tasks completed
+    </p>
+  </div>
+
+  <div class="recent-tasks-section">
+    <div class="section-header">
+      <h2>Recent Tasks</h2>
+      <button class="btn btn-link" (click)="navigateToTasks()">
+        View All →
+      </button>
+    </div>
+
+    <div class="empty-state" *ngIf="getRecentTasks().length === 0">
+      <p>No tasks yet. Start by creating your first task! 🎯</p>
+      <button class="btn btn-primary" (click)="navigateToTasks()">
+        Create Task
+      </button>
+    </div>
+
+    <div class="recent-tasks-list" *ngIf="getRecentTasks().length > 0">
+      <div
+        class="recent-task-item"
+        *ngFor="let task of getRecentTasks(); trackBy: trackByTaskId"
+        [ngClass]="{ completed: task.completed }"
+      >
+        <div class="task-check">
+          <input type="checkbox" [checked]="task.completed" disabled />
+        </div>
+        <div class="task-info">
+          <p class="task-title">{{ task.title | titlecase }}</p>
+          <span class="task-priority" [ngClass]="'priority-' + task.priority">
+            {{ task.priority | uppercase }}
+          </span>
+        </div>
+        <span class="task-date">{{ task.dueDate | date: 'shortDate' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Ready to boost your productivity?</h2>
+    <button class="btn btn-primary btn-lg" (click)="navigateToTasks()">
+      ➕ Create New Task
+    </button>
+  </div>
+</div>

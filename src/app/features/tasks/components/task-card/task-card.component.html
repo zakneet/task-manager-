@@ -1,0 +1,50 @@
+<div class="task-card" [ngClass]="getStatusClass()" appHighlight>
+  <div class="card-header">
+    <div class="header-left">
+      <input
+        type="checkbox"
+        class="task-checkbox"
+        [checked]="task.completed"
+        (change)="onToggleComplete()"
+        [attr.aria-label]="'Toggle: ' + task.title"
+      />
+      <h3 class="task-title" [ngClass]="{ completed: task.completed }">
+        {{ task.title | titlecase }}
+      </h3>
+    </div>
+    <span class="priority-badge" [ngClass]="getPriorityClass()">
+      {{ task.priority | uppercase }}
+    </span>
+  </div>
+
+  <p class="task-description">
+    {{ task.description | slice: 0: 100 }}{{ task.description?.length > 100 ? '...' : '' }}
+  </p>
+
+  <div class="task-meta">
+    <span class="due-date" *ngIf="task.dueDate">
+      📅 {{ task.dueDate | date: 'short' }}
+    </span>
+    <span class="status-label" [ngClass]="getStatusClass()">
+      {{ task.status | uppercase }}
+    </span>
+  </div>
+
+  <div class="task-tags" *ngIf="task.tags?.length">
+    <span class="tag" *ngFor="let tag of task.tags">
+      #{{ tag }}
+    </span>
+  </div>
+
+  <div class="card-actions">
+    <button class="btn btn-sm btn-info" (click)="onView()" title="View details">
+      👁️ View
+    </button>
+    <button class="btn btn-sm btn-primary" (click)="onEdit()" title="Edit task">
+      ✏️ Edit
+    </button>
+    <button class="btn btn-sm btn-danger" (click)="onDelete()" title="Delete task">
+      🗑️ Delete
+    </button>
+  </div>
+</div>

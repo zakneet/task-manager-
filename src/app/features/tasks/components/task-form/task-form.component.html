@@ -1,0 +1,129 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Task' : 'Create New Task' }}</h2>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="task-form">
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Title -->
+    <div class="form-group">
+      <label for="title">Task Title *</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        class="form-control"
+        placeholder="Enter task title"
+        [ngClass]="{ 'is-invalid': form.get('title')?.invalid && form.get('title')?.touched }"
+      />
+      <div class="error-text" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+        {{ getErrorMessage('title') }}
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        class="form-control"
+        placeholder="Enter task description"
+        rows="4"
+        [ngClass]="{ 'is-invalid': form.get('description')?.invalid && form.get('description')?.touched }"
+      ></textarea>
+      <div class="error-text" *ngIf="form.get('description')?.invalid && form.get('description')?.touched">
+        {{ getErrorMessage('description') }}
+      </div>
+      <div class="char-count">
+        {{ form.get('description')?.value?.length || 0 }} / 500
+      </div>
+    </div>
+
+    <!-- Priority -->
+    <div class="form-group">
+      <label for="priority">Priority *</label>
+      <select
+        id="priority"
+        formControlName="priority"
+        class="form-control"
+        [ngClass]="{ 'is-invalid': form.get('priority')?.invalid && form.get('priority')?.touched }"
+      >
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <div class="error-text" *ngIf="form.get('priority')?.invalid && form.get('priority')?.touched">
+        {{ getErrorMessage('priority') }}
+      </div>
+    </div>
+
+    <!-- Due Date -->
+    <div class="form-group">
+      <label for="dueDate">Due Date *</label>
+      <input
+        id="dueDate"
+        type="date"
+        formControlName="dueDate"
+        class="form-control"
+        [ngClass]="{ 'is-invalid': form.get('dueDate')?.invalid && form.get('dueDate')?.touched }"
+      />
+      <div class="error-text" *ngIf="form.get('dueDate')?.invalid && form.get('dueDate')?.touched">
+        {{ getErrorMessage('dueDate') }}
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="form-group">
+      <label>Tags</label>
+      <div formArrayName="tags" class="tags-array">
+        <div *ngFor="let tag of tagsArray.controls; let i = index" class="tag-input-group">
+          <input
+            type="text"
+            [formControl]="tag"
+            class="form-control"
+            placeholder="Enter tag"
+          />
+          <button
+            type="button"
+            class="btn btn-sm btn-danger"
+            (click)="removeTag(i)"
+            title="Remove tag"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="btn btn-sm btn-secondary"
+        (click)="addTag()"
+        title="Add tag"
+      >
+        + Add Tag
+      </button>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn btn-primary btn-lg"
+        [disabled]="form.invalid || isSubmitting"
+      >
+        {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Update Task' : 'Create Task') }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary btn-lg"
+        (click)="onCancel()"
+        [disabled]="isSubmitting"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

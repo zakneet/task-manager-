@@ -1,0 +1,88 @@
+<div class="detail-container">
+  <div class="detail-header">
+    <button class="btn btn-back" (click)="onBack()">
+      ← Back to List
+    </button>
+    <h1 *ngIf="task">{{ task.title | titlecase }}</h1>
+    <h1 *ngIf="!task">Task Not Found</h1>
+  </div>
+
+  <div *ngIf="task" class="detail-content">
+    <div class="detail-card">
+      <div class="detail-section header-section">
+        <div class="status-row">
+          <span class="status-badge" [ngClass]="getStatusClass()">
+            {{ task.status | uppercase }}
+          </span>
+          <span class="priority-badge" [ngClass]="getPriorityClass()">
+            {{ task.priority | uppercase }} PRIORITY
+          </span>
+          <span class="checkbox-wrapper">
+            <input
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="onToggleComplete()"
+            />
+            <label>{{ task.completed ? 'Completed' : 'Mark as Complete' }}</label>
+          </span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Description</h3>
+        <p class="description-text">{{ task.description }}</p>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Priority</label>
+          <p class="priority-label" [ngClass]="getPriorityClass()">
+            {{ task.priority | uppercase }}
+          </p>
+        </div>
+
+        <div class="detail-item">
+          <label>Due Date</label>
+          <p>{{ task.dueDate | date: 'fullDate' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Status</label>
+          <p class="status-label" [ngClass]="getStatusClass()">
+            {{ task.status | uppercase }}
+          </p>
+        </div>
+
+        <div class="detail-item" *ngIf="task.createdAt">
+          <label>Created At</label>
+          <p>{{ task.createdAt | date: 'medium' }}</p>
+        </div>
+      </div>
+
+      <div class="detail-section" *ngIf="task.tags?.length">
+        <h3>Tags</h3>
+        <div class="tags-list">
+          <span class="tag" *ngFor="let tag of task.tags">
+            #{{ tag }}
+          </span>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btn btn-primary" (click)="onEdit()">
+          ✏️ Edit Task
+        </button>
+        <button class="btn btn-danger" (click)="onDelete()">
+          🗑️ Delete Task
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!task" class="not-found">
+    <p>Task not found. It may have been deleted.</p>
+    <button class="btn btn-primary" (click)="onBack()">
+      Back to List
+    </button>
+  </div>
+</div>

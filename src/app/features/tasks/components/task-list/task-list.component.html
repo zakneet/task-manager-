@@ -1,0 +1,30 @@
+<div class="task-list-container">
+  <div class="list-header">
+    <h2>My Tasks</h2>
+    <button class="btn btn-primary" (click)="onCreateTask()">
+      ➕ New Task
+    </button>
+  </div>
+
+  <div class="empty-state" *ngIf="tasks.length === 0">
+    <p>No tasks yet. Create one to get started! 🚀</p>
+    <button class="btn btn-primary" (click)="onCreateTask()">
+      Create First Task
+    </button>
+  </div>
+
+  <div class="task-list" *ngIf="tasks.length > 0">
+    <app-task-card
+      *ngFor="let task of tasks; trackBy: trackByTaskId"
+      [task]="task"
+      (toggleComplete)="onToggleComplete($event)"
+      (delete)="onDelete($event)"
+      (edit)="onEdit($event)"
+      (view)="onView($event)"
+    ></app-task-card>
+  </div>
+
+  <div class="task-count" *ngIf="tasks.length > 0">
+    <p>Total: {{ tasks.length }} task(s)</p>
+  </div>
+</div>
